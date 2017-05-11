@@ -1,13 +1,14 @@
-このエントリでは Docker のインストール方法について説明します。
+このエントリでは Docker のインストールと最低限の設定について説明します。
 
+# Install
 
 ## Mac
 
-Docker for Mac をインストールします。
+[Docker Community Edition for Mac](https://store.docker.com/editions/community/docker-ce-desktop-mac?tab=description) から Docker.dmg をダウンロードしインストールします。
 
-詳細は[公式](https://docs.docker.com/docker-for-mac/) を参照してください。
+詳細は [公式](https://docs.docker.com/docker-for-mac/) を参照してください。
 
-## 動作確認
+# 動作確認
 
 インストールできたら Version を確認します。
 
@@ -70,5 +71,14 @@ docker ps
     > CONTAINER ID        IMAGE               COMMAND             CREATED             STATUS              PORTS               NAMES
 
 ```
+
+# 設定
+
+## Mac
+
+Mac の特定のディレクトリをコンテナと共有するには、Docker for Mac -> preferences -> Fire Sharing で共有したいディレクトリを追加し、
+Apply & Restart ボタンをクリックします。
+
+Docker に割り当てる CPU/RAMは preferences -> Advanced で変更できます。Disk Image の実際の場所も確認できます。
 
 
