@@ -2,17 +2,12 @@
 
 ## 汎用イメージ
 
-[DockerHub](https://hub.docker.com/) に公開されている公式イメージの多くは、汎用的に利用できるイメージとなっています。
+[DockerHub](https://hub.docker.com/) で公開されている公式イメージの多くは、汎用的に利用できるように素なイメージとなっています。
 
-[nginx](https://hub.docker.com/_/nginx/) イメージであれば、
-`docker run -d -p 80:80 --name webserver nginx` とするだけで、すぐに活用できるように nginx.conf などの設定を含めた状態で公開したいところですが、
-そのようにしてしまうと、特定条件下でしか利用できない専用のイメージになってしまいます。
+`docker run -d -p 80:80 --name webserver -v /Users/foobar/tmp/nginx.conf:/etc/nginx/sites-enabled/default -v /Users/foobar/tmp/html:/var/www nginx` のように引数を使って動作する環境を作成することもできますが、
+おすすめは公式イメージをベースに HTTP/2 をサポートする独自のイメージを作成することです。
 
-イメージをより広く利用できるようにするには、できるだけイメージを素の状態で作成しておき、
-`docker run -d -p 80:80 --name webserver -v /Users/foobar/tmp/nginx.conf:/etc/nginx/sites-enabled/default -v /Users/foobar/tmp/html:/var/www nginx` のように引数で設定を渡すようにしてください。
-
-この例では、ホストOS側の /Users/foobar/tmp/nginx.conf がコンテナ側の /etc/nginx/sites-enabled/default としてマウントされることで nginx.conf を設定し、
-また、/Users/foobar/tmp/html ディレクトリがコンテナ側の /var/www にマウントされる事で html ディレクトリ以下を公開するように動作します。
+独自イメージの作成方法は [http2-nginx](http2-nginx) を参照してください。
 
 ## docker images
 
@@ -44,6 +39,4 @@ CMD ["nginx", "-g", "daemon off;"]
 
 `docker login` で DockerHub にログインを行い、
 `docker push {USER-NAME}/{IMAGE-NAME}:{VERSION} でビルドしたイメージを publish します。
-
-
 
