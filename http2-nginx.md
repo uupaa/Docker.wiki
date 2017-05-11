@@ -2,7 +2,7 @@
 
 Docket公式の nginx の Dockerfile は、 [github リポジトリ](https://github.com/nginxinc/docker-nginx/) から参照することができます。
 
-- [stable 版のDockerfile](https://github.com/nginxinc/docker-nginx/blob/master/stable/alpine/Dockerfile)
+- [Dockerfile](https://github.com/nginxinc/docker-nginx/blob/master/stable/alpine/Dockerfile)
 - [nginx.conf](https://github.com/nginxinc/docker-nginx/blob/master/stable/alpine/nginx.conf)
 
 それらによると、以下のような構成になっているようです。
