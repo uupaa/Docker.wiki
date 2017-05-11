@@ -87,7 +87,14 @@ http2servertest.* の作成手順は [ESModules + nginx --with-http2 on Mac](htt
 
 これらのファイルはコンテナ起動時に `COPY ...` でコンテナ側にコピーされます。
 
-あとは、`docker build -t http2-nginx .` で http2-nginx イメージを作成し、  
+`docker build -t http2-nginx .` で http2-nginx イメージを作成します。
+
+```
+REPOSITORY          TAG                 IMAGE ID            CREATED             SIZE
+http2-nginx         latest              ad7da8f0c3ac        11 seconds ago      109 MB
+nginx               latest              46102226f2fd        2 weeks ago         109 MB
+```
+
 `docker run --name my-nginx -d -p 80:80 -p 443:443 http2-nginx` でコンテナが起動します。
 
 ホスト側のOSから https://localhost/ にアクセスしてみてください。
