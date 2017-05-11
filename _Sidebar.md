@@ -14,7 +14,7 @@
 | detach    | [docker run -d](Container#docker-run-d) |
 | login     | [docker run -it](Container#docker-run-it) |
 | set env   | [docker run -e](Container#docker-run-e) |
-| exec command | [docker exec](Container#docker-exec) |
+| exec cmd  | [docker exec](Container#docker-exec) |
 | enum      | [docker ps](Container#docker-ps) |
 | stop      | [docker stop](Container#docker-stop) |
 | remove    | [docker rm](Container#docker-rm) |
