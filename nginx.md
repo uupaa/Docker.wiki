@@ -1,13 +1,13 @@
 このエントリでは、[DockerHub](https://hub.docker.com/) 公式の [nginx](https://hub.docker.com/_/nginx/) イメージの利用について説明します。
 
-DockerHub 上では、Dockerfile の中身は見れませんが、 [github リポジトリ](https://github.com/nginxinc/docker-nginx/) で [stable 版のDockerfile](https://github.com/nginxinc/docker-nginx/blob/master/stable/alpine/Dockerfile) の内容をみることができます。
+DockerHub 上では、Dockerfile の中身は見れませんが、 [github リポジトリ](https://github.com/nginxinc/docker-nginx/) で [stable 版のDockerfile](https://github.com/nginxinc/docker-nginx/blob/master/stable/alpine/Dockerfile) や [nginx.conf](https://github.com/nginxinc/docker-nginx/blob/master/stable/alpine/nginx.conf) の内容をみることができます。
 
 - OS
     - alpine linux version 3.5
 - nginx
     - nginx の version は 1.12.0
     - nginx のインストール先は /etc/nginx
-    - [nginx.conf](https://github.com/nginxinc/docker-nginx/blob/master/stable/alpine/nginx.conf) は /etc/nginx/nginx.conf にある
+    - nginx.conf は /etc/nginx/nginx.conf に設置される
     - nginx が公開するディレクトリは /usr/share/nginx/html/ にある
     - コンテナを起動する際に nginx.conf をおいておくと /etc/nginx/nginx.conf にコピーしてくれる
         - `COPY nginx.conf /etc/nginx/nginx.conf`
