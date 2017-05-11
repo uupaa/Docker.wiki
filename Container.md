@@ -11,7 +11,9 @@
 
 ## docker run --name
 
-`docker run --name {RUN-NAME} {IMAGE-NAME}` でコンテナにわかりやすい名前をつける事ができます。
+`docker run --name {RUN-NAME} {IMAGE-NAME}` でコンテナにわかりやすい名前をつけてイメージからコンテナを起動できます。
+
+名前を付けたコンテナは、起動時に発行される CONTAINER-ID のかわりに RUN-NAME を使って `docker stop {RUN-NAME}` などの操作を行う事ができます。
 
 ```
 docker run -d -p 80:80 --name webserver nginx
