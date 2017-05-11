@@ -67,6 +67,10 @@ Macでは、デフォルトで以下のディレクトリがマウントされ�
 
 `docker run -p 8888:80 -d nginx` は ホストOS側の8888ポートをコンテナ側の80ポートにマップし、バックグラウンドで nginx イメージのコンテナを起動します。
 
+`-P` は全ポートをマップします。
+
+`docker run -P -d nginx` とすると、全ポートを公開した状態になります。
+
 ## docker run -d
 
 `docker run -d` を使うとコンテナをバッググラウンドで動作させることができます。
@@ -117,5 +121,6 @@ MySQLコンテナとWorkPressコンテナを連携させた状態で、バック
 `docker run -d -p 8888:80 --name webserver nginx` で起動したwebserverコンテナを、`docker rm webserver` で削除できます。
 
 停止しているコンテナを一括削除したい場合は、 ``docker rm `docker ps -a -q` `` を使います。
+
 
 
