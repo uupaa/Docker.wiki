@@ -21,7 +21,7 @@
 docker run -d -p 80:80 --name webserver nginx
 ```
 
-既に同じ名前のコンテナが存在する場合はエラーになります。 `docker ps` で確認してください。
+既に同じ名前のコンテナが存在する場合はエラーになります。 `docker ps -a` で停止中のコンテナも含めて列挙し、確認してください。
 
 
 ## docker run -v
