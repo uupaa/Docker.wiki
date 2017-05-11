@@ -1,7 +1,7 @@
 [Overview](Home)
 
 - [Install](Install)
-    - [Mac](Install#mac)
+    - [Setup](Install#setup)
 
 | [Container](Container) |                       |
 |-----------|------------------------------------|
