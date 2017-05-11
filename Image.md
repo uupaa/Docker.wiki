@@ -2,14 +2,17 @@
 
 ## 汎用イメージ
 
-nginx イメージなどの DockerHub にある公式イメージの多くは、
-イメージ側に設定に関する記述がほとんどありません。
+DockerHub に公開されている公式イメージの多くは、汎用的に利用できるイメージとなっています。
 
-nginx イメージであれば、つい Root Directory や Proxy設定, 待ち受けポート番号といった動作するための情報(nginx.conf)を埋め込んでイメージを作成したくなりますが、
-そのようにカッチリとした作りをしてしまうと、特定条件下でしか利用できない専用のイメージになってしまいます。
+nginx イメージであれば、
+`docker run -d -p 80:80 --name webserver nginx` とするだけで、すぐに活用できるように nginx.conf などの設定を含めた状態で公開したいところですが、
+そのようにしてしまうと、特定条件下でしか利用できない専用のイメージになってしまいます。
 
-イメージをより広く利用できるようにするには、素の状態で作成しておき、
-`docker run` での起動時に、`-v` で nginx.conf を与え、必要に応じて `-e`, `-p` を使って動作するための情報を与えてやります。
+イメージをより広く利用できるようにするには、できるだけイメージを素の状態で作成しておき、
+`docker run -d -p 80:80 --name webserver -v /Users/foobar/tmp/nginx.conf:/etc/nginx/sites-enabled/default -v /Users/foobar/tmp/html:/var/www nginx` のように引数で設定を渡すようにしてください。
+
+この例では、ホストOS側の /Users/foobar/tmp/nginx.conf がコンテナ側の /etc/nginx/sites-enabled/default としてマウントされることで nginx.conf を設定し、
+また、/Users/foobar/tmp/html ディレクトリがコンテナ側の /var/www にマウントされる事で html ディレクトリ以下を公開するように動作します。
 
 ## docker images
 
