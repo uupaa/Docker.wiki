@@ -1,7 +1,7 @@
 この Wiki はこれから Docker を学ぶ人のためのポイントとなる情報を紹介していきます。
 
-まずは[公式ドキュメント(英語)](https://docs.docker.com/) を参照してください。
-日本語の情報は [Docker-docs-ja](http://docs.docker.jp/index.html)にもあります。
+まずは [公式ドキュメント(英語)](https://docs.docker.com/) を参照してください。
+日本語の情報は [Docker-docs-ja](http://docs.docker.jp/index.html) にもあります。
 
 このエントリでは、Docket の最も基本的な利用方法である、イメージの取得とコンテナの起動、コンテナの終了とイメージの削除といった流れを紹介します。
 
