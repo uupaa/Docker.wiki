@@ -1,6 +1,11 @@
-このエントリでは、[DockerHub](https://hub.docker.com/) 公式の [nginx](https://hub.docker.com/_/nginx/) イメージの利用について説明します。
+このエントリでは、[DockerHub](https://hub.docker.com/) 公式の [nginx](https://hub.docker.com/_/nginx/) イメージをベースに HTTP/2 に対応した独自イメージ(http2-nginx)を作成する手順について説明します。
 
-DockerHub 上では、Dockerfile の中身は見れませんが、 [github リポジトリ](https://github.com/nginxinc/docker-nginx/) で [stable 版のDockerfile](https://github.com/nginxinc/docker-nginx/blob/master/stable/alpine/Dockerfile) や [nginx.conf](https://github.com/nginxinc/docker-nginx/blob/master/stable/alpine/nginx.conf) の内容をみることができます。
+Docket公式の nginx の Dockerfile は、 [github リポジトリ](https://github.com/nginxinc/docker-nginx/) から参照することができます。
+
+- [stable 版のDockerfile](https://github.com/nginxinc/docker-nginx/blob/master/stable/alpine/Dockerfile)
+- [nginx.conf](https://github.com/nginxinc/docker-nginx/blob/master/stable/alpine/nginx.conf)
+
+それらによると、以下のような構成になっているようです。
 
 - OS
     - alpine linux version 3.5
@@ -21,20 +26,11 @@ DockerHub 上では、Dockerfile の中身は見れませんが、 [github リ�
         ssl_certificate_key /etc/nginx/http2servertest.key;
         ```
 
-## 使い方
-
-以下のコマンドで、nginx イメージを直接利用してもよいのですが、
-
-```
-docker run --name some-nginx -v /some/content:/usr/share/nginx/html:ro -d nginx
-```
-
-nginx イメージをベースにした Dockerfile を自身で作成することで、より目的にマッチしたイメージを作成することができます。
-
+では、この構成を元に HTTP/2 に対応した http2-nginx を作成していきます。
 
 ## 独自の Docker Image を作成する
 
-以下の Dockerfile を用意し
+以下の Dockerfile を用意します。
 
 ```dockerfile
 FROM nginx
@@ -79,6 +75,8 @@ http2servertest.* の作成手順は [ESModules + nginx --with-http2 on Mac](htt
 nginx.conf と http2servertest.* はコンテナ起動時に `COPY ...` でコンテナ側にコピーされます。
 
 あとは、
-`docker build -t http2-nginx .` で http2-nginx イメージを作成し、  
-`docker run --name my-nginx -d -p 80:80 -p 443:443 http2-nginx` でコンテナを起動してください。
+`docker build -t http2-nginx .` で http2-nginx イメージを作成すれば終わりです。
+  
+`docker run --name my-nginx -d -p 80:80 -p 443:443 http2-nginx` でコンテナが起動します。
 
+ホスト側のOSから、 https://localhost/ にアクセスしてみてください。
