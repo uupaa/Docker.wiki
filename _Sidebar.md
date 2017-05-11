@@ -1,7 +1,6 @@
 [Overview](Home)
 
-- [Install](Install)
-    - [Setup](Install#setup)
+- [Install and Setup](Install)
 
 | [Container](Container) |                       |
 |-----------|------------------------------------|
