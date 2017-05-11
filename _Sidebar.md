@@ -3,9 +3,7 @@
 - [Install](Install)
     - [Mac](Install#mac)
 
-## [Container](Container)
-
-|           |                                    |
+| [Container](Container) |                       |
 |-----------|------------------------------------|
 | run       | [docker run](Container#docker-run) |
 | set name  | [docker run --name](Container#docker-run-name) |
@@ -19,13 +17,7 @@
 | stop      | [docker stop](Container#docker-stop) |
 | remove    | [docker rm](Container#docker-rm) |
 
-## [Image](Image)
-
-|           |                                  |
+| [Image](Image) |                                  |
 |-----------|----------------------------------|
 | enum      | [docker images](Image#docker-images) |
 | remove    | [remove: docker rmi](Image#docker-rmi) |
-
-
-
-
