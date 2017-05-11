@@ -20,4 +20,6 @@
 |-----------|----------------------------------|
 | enum      | [docker images](Image#docker-images) |
 | remove    | [docker rmi](Image#docker-rmi) |
+| build     | [docker build](Image#docker-build) |
+| push      | [docker push](Image#docker-push) |
 
