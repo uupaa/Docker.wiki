@@ -7,7 +7,7 @@
 |-----------|------------------------------------|
 | run       | [docker run](Container#docker-run) |
 | set name  | [docker run --name](Container#docker-run-name) |
-| mound     | [docker run -v](Container#docker-run-v) |
+| mount     | [docker run -v](Container#docker-run-v) |
 | portmap   | [docker run -p](Container#docker-run-p) |
 | detach    | [docker run -d](Container#docker-run-d) |
 | login     | [docker run -it](Container#docker-run-it) |
@@ -20,4 +20,5 @@
 | [Image](Image) |                                  |
 |-----------|----------------------------------|
 | enum      | [docker images](Image#docker-images) |
-| remove    | [remove: docker rmi](Image#docker-rmi) |
+| remove    | [docker rmi](Image#docker-rmi) |
+
