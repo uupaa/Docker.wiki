@@ -109,6 +109,6 @@ MySQLコンテナとWorkPressコンテナを連携させた状態で、バック
 
 `docker run -d -p 8888:80 --name webserver nginx` で起動したwebserverコンテナを、`docker rm webserver` で削除できます。
 
-停止しているコンテナを一括削除したい場合は、`docker rm `docker ps -a -q` を使います。
+停止しているコンテナを一括削除したい場合は、 ``docker rm `docker ps -a -q` `` を使います。
 
 
