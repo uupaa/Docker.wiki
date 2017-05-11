@@ -1,4 +1,4 @@
-## [Overview](Home)
+[Overview](Home)
 
 - [Install](Install)
     - [Mac](Install#mac)
