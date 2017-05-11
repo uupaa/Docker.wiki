@@ -15,6 +15,8 @@
 
 名前を付けたコンテナは、起動時に発行される CONTAINER-ID のかわりに RUN-NAME を使って `docker stop {RUN-NAME}` などの操作を行う事ができます。
 
+以下では nginx イメージに webserver という名前を付けてコンテナを起動しています。
+
 ```
 docker run -d -p 80:80 --name webserver nginx
 ```
