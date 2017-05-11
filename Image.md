@@ -2,9 +2,9 @@
 
 ## 汎用イメージ
 
-DockerHub に公開されている公式イメージの多くは、汎用的に利用できるイメージとなっています。
+[DockerHub](https://hub.docker.com/) に公開されている公式イメージの多くは、汎用的に利用できるイメージとなっています。
 
-nginx イメージであれば、
+[nginx](https://hub.docker.com/_/nginx/) イメージであれば、
 `docker run -d -p 80:80 --name webserver nginx` とするだけで、すぐに活用できるように nginx.conf などの設定を含めた状態で公開したいところですが、
 そのようにしてしまうと、特定条件下でしか利用できない専用のイメージになってしまいます。
 
