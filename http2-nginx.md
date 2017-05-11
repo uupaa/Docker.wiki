@@ -48,6 +48,19 @@ CMD ["nginx", "-g", "daemon off;"]
 ```
 
 Dockerfile と同じ場所に nginx.conf と、HTTP/2 用の自己証明書のペア(http2servertest.{crt|key})を置きます。
+また html ディレクトリ以下に index.html なども用意します。
+
+```
+  ▾ Docker/
+    ▾ html/
+      ▾ lib/
+          a.js
+        index.html
+      Dockerfile
+      http2servertest.crt
+      http2servertest.key
+      nginx.conf
+```
 
 http2servertest.* の作成手順は [ESModules + nginx --with-http2 on Mac](http://qiita.com/uupaa/items/223b9e2e4f27aaeeb578) を参考にしてください。
 
@@ -72,11 +85,10 @@ http2servertest.* の作成手順は [ESModules + nginx --with-http2 on Mac](htt
 +       }
 ```
 
-nginx.conf と http2servertest.* はコンテナ起動時に `COPY ...` でコンテナ側にコピーされます。
+これらのファイルはコンテナ起動時に `COPY ...` でコンテナ側にコピーされます。
 
-あとは、
-`docker build -t http2-nginx .` で http2-nginx イメージを作成すれば終わりです。
-  
+あとは、`docker build -t http2-nginx .` で http2-nginx イメージを作成し、  
 `docker run --name my-nginx -d -p 80:80 -p 443:443 http2-nginx` でコンテナが起動します。
 
-ホスト側のOSから、 https://localhost/ にアクセスしてみてください。
+ホスト側のOSから https://localhost/ にアクセスしてみてください。
+
