@@ -4,8 +4,8 @@
 ## Mac
 
 Docker for Mac をインストールします。
-詳細は[公式](https://docs.docker.com/docker-for-mac/) や
-[Docker-docs-ja](http://docs.docker.jp/index.html)を参照してください。
+
+詳細は[公式](https://docs.docker.com/docker-for-mac/) を参照してください。
 
 ## 動作確認
 
