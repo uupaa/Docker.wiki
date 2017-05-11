@@ -55,31 +55,30 @@ Dockerfile と同じ場所に nginx.conf と、HTTP/2 用の自己証明書の�
 
 http2servertest.* の作成手順は [ESModules + nginx --with-http2 on Mac](http://qiita.com/uupaa/items/223b9e2e4f27aaeeb578) を参考にしてください。
 
-ホスト側から送り込む nginx.conf は [nginx.conf](https://github.com/nginxinc/docker-nginx/blob/master/stable/alpine/nginx.conf) をベースに server { ... } などを追加した物を用意します。
+ホスト側から送り込む nginx.conf は [nginx.conf](https://github.com/nginxinc/docker-nginx/blob/master/stable/alpine/nginx.conf) をベースに server { ... } 部分を追加した物を用意します。
 
-```
-    server {
-        listen          80;
-        server_name     localhost;
-        autoindex       on;
-        charset         UTF-8;
-
-        listen              443 ssl http2;
-        ssl_prefer_server_ciphers on;
-        ssl_ciphers         AESGCM:HIGH:!aNULL:!MD5;
-        ssl_certificate     /etc/nginx/http2servertest.crt;
-        ssl_certificate_key /etc/nginx/http2servertest.key;
-
-        location / {
-            root   /usr/share/nginx/html;
-            index  index.html index.htm;
-        }
+```diff
++   server {
++       listen          80;
++       server_name     localhost;
++       autoindex       on;
++       charset         UTF-8;
++
++       listen              443 ssl http2;
++       ssl_prefer_server_ciphers on;
++       ssl_ciphers         AESGCM:HIGH:!aNULL:!MD5;
++       ssl_certificate     /etc/nginx/http2servertest.crt;
++       ssl_certificate_key /etc/nginx/http2servertest.key;
++
++       location / {
++           root   /usr/share/nginx/html;
++           index  index.html index.htm;
++       }
 ```
 
 nginx.conf と http2servertest.* はコンテナ起動時に `COPY ...` でコンテナ側にコピーされます。
 
 あとは、
-`docker build -t http2-nginx .` を行ってから、  
+`docker build -t http2-nginx .` で http2-nginx イメージを作成し、  
 `docker run --name my-nginx -d -p 80:80 -p 443:443 http2-nginx` でコンテナを起動してください。
-
 
