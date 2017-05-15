@@ -5,26 +5,28 @@ Docket公式の nginx の Dockerfile は、 [github リポジトリ](https://git
 - [Dockerfile](https://github.com/nginxinc/docker-nginx/blob/master/stable/alpine/Dockerfile)
 - [nginx.conf](https://github.com/nginxinc/docker-nginx/blob/master/stable/alpine/nginx.conf)
 
-それらによると、以下のような構成になっているようです。
+このエントリを記載した時点では、以下のような構成になっています。
 
-- OS
-    - alpine linux version 3.5
-- nginx
-    - nginx の version は 1.12.0
-    - nginx のインストール先は /etc/nginx
-    - nginx.conf は /etc/nginx/nginx.conf に設置される
-    - nginx が公開するディレクトリは /usr/share/nginx/html/ にある
-    - コンテナを起動する際に nginx.conf をおいておくと /etc/nginx/nginx.conf にコピーしてくれる
-        - `COPY nginx.conf /etc/nginx/nginx.conf`
-    - --with-http_v2_module で configure されているが、デフォルトでは HTTP/2 周りの設定が不足している。以下を追加する必要がある
+|                |        |
+|----------------|--------|
+| OS             | alpine linux version 3.5 |
+| nginx version  | 1.12.0 |
+| HTTP/2         | enable (--with-http_v2_module) |
+| install path   | /etc/nginx |
+| nginx.conf     | /etc/nginx/nginx.conf  |
+| publish dir    | /usr/share/nginx/html/ |
 
-        ```
-        listen              443 ssl http2;
-        ssl_prefer_server_ciphers on;
-        ssl_ciphers         AESGCM:HIGH:!aNULL:!MD5;
-        ssl_certificate     /etc/nginx/http2servertest.crt;
-        ssl_certificate_key /etc/nginx/http2servertest.key;
-        ```
+
+- コンテナ生成時に nginx.conf があれば /etc/nginx/nginx.conf にコピーしてくれます( `COPY nginx.conf /etc/nginx/nginx.conf` )
+- HTTP/2 を使うためには、以下のように設定を追加する必要があります
+
+    ```
+    listen              443 ssl http2;
+    ssl_prefer_server_ciphers on;
+    ssl_ciphers         AESGCM:HIGH:!aNULL:!MD5;
+    ssl_certificate     /etc/nginx/http2servertest.crt;
+    ssl_certificate_key /etc/nginx/http2servertest.key;
+    ```
 
 では、この構成を元に HTTP/2 に対応した http2-nginx を作成していきます。
 
@@ -98,4 +100,5 @@ nginx               latest              46102226f2fd        2 weeks ago         
 `docker run --name my-nginx -d -p 80:80 -p 443:443 http2-nginx` でコンテナが起動します。
 
 ホスト側のOSから https://localhost/ にアクセスしてみてください。
+
 
