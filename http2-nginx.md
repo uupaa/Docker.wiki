@@ -24,8 +24,8 @@ Docket公式の nginx の Dockerfile は、 [github リポジトリ](https://git
     listen              443 ssl http2;
     ssl_prefer_server_ciphers on;
     ssl_ciphers         AESGCM:HIGH:!aNULL:!MD5;
-    ssl_certificate     /etc/nginx/http2servertest.crt;
-    ssl_certificate_key /etc/nginx/http2servertest.key;
+    ssl_certificate     /etc/nginx/http2.crt;
+    ssl_certificate_key /etc/nginx/http2.key;
     ```
 
 では、この構成を元に HTTP/2 に対応した http2-nginx を作成していきます。
@@ -38,10 +38,10 @@ Docket公式の nginx の Dockerfile は、 [github リポジトリ](https://git
 FROM nginx
 MAINTAINER uupaa
 
-COPY nginx.conf             /etc/nginx/nginx.conf
-COPY html                   /usr/share/nginx/html
-COPY http2servertest.crt    /etc/nginx/http2servertest.crt
-COPY http2servertest.key    /etc/nginx/http2servertest.key
+COPY nginx.conf   /etc/nginx/nginx.conf
+COPY html         /usr/share/nginx/html
+COPY http2.crt    /etc/nginx/http2.crt
+COPY http2.key    /etc/nginx/http2.key
 
 EXPOSE 443
 EXPOSE 80
@@ -49,22 +49,22 @@ EXPOSE 80
 CMD ["nginx", "-g", "daemon off;"]
 ```
 
-Dockerfile と同じ場所に nginx.conf と、HTTP/2 用の自己証明書のペア(http2servertest.{crt|key})を置きます。
+Dockerfile と同じ場所に nginx.conf と、HTTP/2 用の自己証明書のペア(http2.{crt|key})を置きます。
 また html ディレクトリ以下に index.html なども用意します。
 
 ```
-  ▾ Docker/
+  ▾ workspace/
     ▾ html/
       ▾ lib/
           a.js
         index.html
       Dockerfile
-      http2servertest.crt
-      http2servertest.key
+      http2.crt
+      http2.key
       nginx.conf
 ```
 
-http2servertest.* の作成手順は [ESModules + nginx --with-http2 on Mac](http://qiita.com/uupaa/items/223b9e2e4f27aaeeb578) を参考にしてください。
+http2.* の作成手順は [ESModules + nginx --with-http2 on Mac](http://qiita.com/uupaa/items/223b9e2e4f27aaeeb578) を参考にしてください。
 
 ホスト側から送り込む nginx.conf は [nginx.conf](https://github.com/nginxinc/docker-nginx/blob/master/stable/alpine/nginx.conf) をベースに server { ... } 部分を追加した物を用意します。
 
@@ -78,8 +78,8 @@ http2servertest.* の作成手順は [ESModules + nginx --with-http2 on Mac](htt
 +       listen              443 ssl http2;
 +       ssl_prefer_server_ciphers on;
 +       ssl_ciphers         AESGCM:HIGH:!aNULL:!MD5;
-+       ssl_certificate     /etc/nginx/http2servertest.crt;
-+       ssl_certificate_key /etc/nginx/http2servertest.key;
++       ssl_certificate     /etc/nginx/http2.crt;
++       ssl_certificate_key /etc/nginx/http2.key;
 +
 +       location / {
 +           root   /usr/share/nginx/html;
@@ -100,5 +100,8 @@ nginx               latest              46102226f2fd        2 weeks ago         
 `docker run --name my-nginx -d -p 80:80 -p 443:443 http2-nginx` でコンテナが起動します。
 
 ホスト側のOSから https://localhost/ にアクセスしてみてください。
+
+初回のみ "証明書に問題があります" といった警告が表示されるかと思います。
+アクセスを許可することで HTTP/2 が利用可能になります。
 
 
