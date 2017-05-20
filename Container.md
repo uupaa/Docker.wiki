@@ -108,6 +108,8 @@ MySQLコンテナとWorkPressコンテナを連携させた状態で、バック
 
 `docker ps -a` は停止しているコンテナも含めた全てのコンテナを列挙します。
 
+`docker ps -l -q` で最後に作成したコンテナを得られます。
+
 ## docker stop
 
 `docker stop` はコンテナを停止させます。コンテナを再開させるには `docker start` を使います。
