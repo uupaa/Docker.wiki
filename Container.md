@@ -28,10 +28,10 @@ docker run -d -p 80:80 --name webserver nginx
 
 `docker run -v` で、ホストOS側のディレクトリをコンテナ側のディレクトリとしてマウント(共有)することができます。
 
-`docker run -it -v ~/Desktop:/Desktop r-base bash` は、ホストOSの ~/Desktop ディレクトリを r-base コンテナの /Desktop としてマウントします。
+`docker run -it -v /Users/uupaa/Desktop:/Desktop r-base bash` は、ホストOSの ~/Desktop ディレクトリを r-base コンテナの /Desktop としてマウントします。
 
 ```sh
-docker run -it -v ~/Desktop:/Desktop r-base bash
+docker run -it -v /Users/uupaa/Desktop:/Desktop r-base bash
 
     > Unable to find image 'r-base:latest' locally
     > Status: Downloaded newer image for r-base:latest
@@ -49,6 +49,11 @@ root@e0015bf3ac3a:/# touch Desktop/a.txt
 ```
 
 ホストOS側で a.txt を消すと、コンテナ側でも消滅します。
+
+ホスト側のパスは、絶対パスを指定する必要があります。相対パスは指定できないため、カレントディレクトリ以下のディレクトリをマウントする場合は $(pwd)/dir:container-path のように指定します。
+
+リードオンリーにすることも可能で、 `docker run -it -v /Users/uupaa/Desktop:/Desktop:ro r-base bash` のように `:ro` を追加します。
+
 
 Macでは、デフォルトで以下のディレクトリがマウントされています
 
